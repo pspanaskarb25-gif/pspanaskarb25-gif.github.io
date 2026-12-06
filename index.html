@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Pranav Panaskar - Electronics Engineering, Embedded Systems and Robotics Portfolio">
+
+<title>Pranav Panaskar | Engineering Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080d18;
+    --card: #111a2b;
+    --accent: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #a5b1c5;
+    --border: #263449;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,13,24,0.96);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 28px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+}
+
+.tag {
+    color: var(--accent);
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span,
+.section-title span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 23px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.btn.primary {
+    background: var(--accent);
+    color: #07111e;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 85px 0;
+    scroll-margin-top: 70px;
+}
+
+.section-title {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--card);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.about-box p {
+    color: var(--muted);
+}
+
+/* SKILLS */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+}
+
+.skill {
+    padding: 10px 18px;
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+/* PROJECTS AND EXPERIENCE */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.card-label {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--accent);
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.contact-links a {
+    color: var(--accent);
+}
+
+.contact-links a:hover {
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 25px 5%;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        min-height: 520px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="container">
+
+<a href="#home" class="logo">PRANAV.</a>
+
+<button class="menu-btn" id="menuBtn"
+aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero container" id="home">
+
+<div>
+
+<div class="tag">WELCOME TO MY PORTFOLIO</div>
+
+<h1>
+Hi, I'm <span>Pranav Panaskar.</span>
+</h1>
+
+<h2>Electronics & Telecommunication Engineering Student</h2>
+
+<p>
+I am passionate about Embedded Systems, Electronics and Robotics.
+I enjoy exploring the connection between hardware and software
+to develop practical engineering solutions.
+</p>
+
+<div class="buttons">
+<a href="#projects" class="btn primary">Explore Projects</a>
+<a href="#contact" class="btn">Contact Me</a>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<h2 class="section-title">About <span>Me</span></h2>
+
+<div class="about-box">
+
+<p>
+I am a second-year Electronics and Telecommunication Engineering
+student at Veermata Jijabai Technological Institute (VJTI), Mumbai.
+
+<br><br>
+
+My technical interests include Embedded Systems, Microcontrollers,
+Digital Electronics and Robotics.
+
+<br><br>
+
+I believe in learning through practical implementation,
+experimenting with new technologies and continuously
+improving my engineering skills.
+
+<br><br>
+
+My goal is to develop strong technical expertise and
+contribute to innovative engineering projects.
+</p>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+<h2 class="section-title">Technical <span>Interests</span></h2>
+
+<p class="section-subtitle">
+My learning areas and technologies.
+</p>
+
+<div class="skill-list">
+
+<span class="skill">C / C++</span>
+<span class="skill">Python</span>
+<span class="skill">ESP32</span>
+<span class="skill">Arduino</span>
+<span class="skill">STM32 - Learning</span>
+<span class="skill">ROS 2 - Learning</span>
+<span class="skill">Digital Electronics</span>
+<span class="skill">Embedded Systems</span>
+<span class="skill">Robotics</span>
+<span class="skill">Git & GitHub</span>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+<h2 class="section-title">My <span>Projects</span></h2>
+
+<p class="section-subtitle">
+Engineering projects and technical explorations.
+</p>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>CD4017 Digital Code Lock</h3>
+
+<p>
+A digital logic-based code lock using CD4017,
+CD4081 and NE555 with password input and
+wrong-code detection.
+</p>
+
+<span class="card-label">DIGITAL ELECTRONICS</span>
+</div>
+
+<div class="card">
+<h3>Micromouse Robotics</h3>
+
+<p>
+Exploring autonomous maze-solving robots,
+movement control, algorithms and simulation.
+</p>
+
+<span class="card-label">ROBOTICS</span>
+</div>
+
+<div class="card">
+<h3>Smart Grid Safety Project</h3>
+
+<p>
+Team Nextron's SIH project exploring GPS-free
+overhead conductor fault detection using
+sensors and communication technologies.
+</p>
+
+<span class="card-label">INNOVATION / SIH</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="container">
+
+<h2 class="section-title">Experience & <span>Activities</span></h2>
+
+<div class="card-grid">
+
+<div class="card">
+<h3>VJTI Mumbai</h3>
+
+<p>
+Second-year Electronics and Telecommunication
+Engineering student.
+</p>
+</div>
+
+<div class="card">
+<h3>SRA Robotics Workshop</h3>
+
+<p>
+Participated in a four-day robotics workshop
+involving line-following and self-balancing robots.
+</p>
+</div>
+
+<div class="card">
+<h3>Vishwa Robotics</h3>
+
+<p>
+Robotics team involvement and technical learning
+through collaborative activities.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<h2 class="section-title">Let's <span>Connect</span></h2>
+
+<div class="contact-box">
+
+<p>
+Interested in Embedded Systems, Electronics
+or Robotics? Feel free to connect with me.
+</p>
+
+<div class="contact-links">
+
+<a href="https://github.com/pspanaskarb25-gif"
+target="_blank" rel="noopener noreferrer">
+GitHub ↗
+</a>
+
+<a href="YOUR_LINKEDIN_URL"
+target="_blank" rel="noopener noreferrer">
+LinkedIn ↗
+</a>
+
+<a href="mailto:YOUR_EMAIL">
+Email ↗
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Pranav Panaskar | Engineering Portfolio</p>
+<p>Built with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+const isOpen = navLinks.classList.toggle("active");
+
+menuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+navLinks.querySelectorAll("a").forEach(function(link) {
+
+link.addEventListener("click", function() {
+
+navLinks.classList.remove("active");
+
+menuBtn.setAttribute("aria-expanded", "false");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
